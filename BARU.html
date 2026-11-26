@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collega Group — Portal Master Data ESB POS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #F9F8F6;
+      color: #182224;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0A3239 0%, #104650 60%, #155561 100%);
+    }
+    .gold-text { color: #E2C799; }
+    .teal-dark { background-color: #0D3B43; }
+    .teal-dark-hover:hover { background-color: #092B31; }
+    .card-unit {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-unit:hover {
+      transform: translateY(-2px);
+      border-color: #0D3B43;
+      box-shadow: 0 10px 25px -5px rgba(13, 59, 67, 0.08);
+    }
+    .required::after { content: " *"; color: #DC2626; }
+    .pill-active {
+      background-color: #0D3B43;
+      color: #FFFFFF;
+      border-color: #0D3B43;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVBAR -->
+  <nav class="bg-[#092B31] border-b border-white/10 text-white sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="showPortalHome()">
+        <div class="w-9 h-9 rounded-full border border-[#E2C799]/50 flex items-center justify-center bg-[#0D3B43]">
+          <span class="font-extrabold text-sm tracking-tighter text-[#E2C799]">CG</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <div class="leading-none">
+            <span class="font-bold tracking-wider text-sm block text-[#E2C799]">COLLEGA</span>
+            <span class="text-[9px] tracking-[0.2em] text-white/60 uppercase">GROUP</span>
+          </div>
+          <span class="h-5 w-[1px] bg-white/20 mx-1"></span>
+          <span class="text-xs sm:text-sm font-medium text-white/90">Portal Master Data ESB</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div class="hidden md:flex items-center bg-white/10 border border-white/15 rounded-lg px-3 py-1.5">
+          <span class="text-[11px] text-[#E2C799] mr-2 font-medium">PIC:</span>
+          <input type="text" id="globalSubmitter" placeholder="Nama Anda (BD/Mkt)" 
+            class="bg-transparent text-xs text-white placeholder-white/50 focus:outline-none w-36">
+        </div>
+        <button onclick="openModule('database')" 
+          class="flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-medium px-3.5 py-2 rounded-lg transition">
+          <svg class="w-3.5 h-3.5 text-[#E2C799]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <span>Lacak pengajuan</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header id="heroSection" class="hero-gradient text-white py-10 sm:py-12 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <p class="text-xs font-bold tracking-[0.14em] uppercase gold-text">MARKETING & BD — COLLEGA GROUP</p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            Pengajuan Menu & Promo ESB
+          </h1>
+          <p class="text-sm sm:text-base text-white/80 leading-relaxed max-w-xl">
+            Pilih jenis template atau outlet Anda. Setiap pengajuan dilengkapi preview otomatis, pilihan approver berjenjang dinamis, pelacakan status otorisasi, serta generator Memo PDF resmi.
+          </p>
+
+          <div class="md:hidden pt-1">
+            <input type="text" id="mobileSubmitter" oninput="document.getElementById('globalSubmitter').value = this.value"
+              placeholder="Isi Nama Pengaju (Contoh: Rina - BD)" 
+              class="w-full bg-white/10 border border-white/25 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-white/60 focus:outline-none">
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <div class="flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-2 rounded-xl text-xs">
+              <span><strong class="text-white">3</strong> template ESB POS</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-2 rounded-xl text-xs">
+              <span><strong class="text-white">14</strong> outlet terintegrasi</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/10 border border-white/15 px-3.5 py-2 rounded-xl text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>Dynamic Multi-Level Approval</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Card: Alur Pengajuan -->
+        <div class="lg:col-span-5">
+          <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-xl border border-slate-100">
+            <div class="flex items-center gap-2 text-xs font-bold text-[#0D3B43] mb-4">
+              <span>Alur pengajuan & otorisasi</span>
+            </div>
+            <div class="space-y-3.5">
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-[#F5EFE6] text-[#8C6D3F] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <div>
+                  <p class="text-xs font-bold text-slate-900">Isi deskripsi kegiatan & template</p>
+                  <p class="text-[11px] text-slate-500">Catat konteks acara/promo lalu lengkapi detail item.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-[#F5EFE6] text-[#8C6D3F] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <div>
+                  <p class="text-xs font-bold text-slate-900">Pilih urutan Approver & Jabatan</p>
+                  <p class="text-[11px] text-slate-500">Tentukan siapa saja yang menyetujui secara berurutan.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-[#F5EFE6] text-[#8C6D3F] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <div>
+                  <p class="text-xs font-bold text-slate-900">Otorisasi berjenjang</p>
+                  <p class="text-[11px] text-slate-500">Proses persetujuan berurutan sesuai daftar approver.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 rounded-lg bg-[#F5EFE6] text-[#8C6D3F] font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                <div>
+                  <p class="text-xs font-bold text-slate-900">Download PDF & Deploy ESB</p>
+                  <p class="text-[11px] text-slate-500">Unduh memo PDF resmi setelah status Approved.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full">
+
+    <!-- ALERT NOTIFICATION -->
+    <div id="alertBox" class="hidden mb-6 p-4 rounded-xl text-sm font-medium border shadow-sm"></div>
+
+    <!-- ============================================================== -->
+    <!-- VIEW 1: PORTAL HOME                                            -->
+    <!-- ============================================================== -->
+    <div id="portalHomeView" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="filterPortal('all')" id="filter-all" class="pill-active px-3.5 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5">
+            Semua <span class="bg-white/20 px-1.5 py-0.5 rounded-full text-[10px]">17</span>
+          </button>
+          <button onclick="filterPortal('template')" id="filter-template" class="bg-white text-slate-600 hover:bg-slate-50 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 transition flex items-center gap-1.5">
+            Template ESB <span class="bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-full text-[10px]">3</span>
+          </button>
+          <button onclick="filterPortal('outlet')" id="filter-outlet" class="bg-white text-slate-600 hover:bg-slate-50 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 transition flex items-center gap-1.5">
+            Outlet & Toko <span class="bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded-full text-[10px]">14</span>
+          </button>
+        </div>
+
+        <div class="relative w-full sm:w-72">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" id="portalSearchInput" onkeyup="searchCards()" placeholder="Cari template atau outlet..." 
+            class="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:border-[#0D3B43]">
+        </div>
+      </div>
+
+      <!-- TEMPLATE ESB -->
+      <div id="group-template" class="space-y-4">
+        <div class="flex items-center gap-2.5">
+          <h2 class="text-base font-bold text-slate-900">Template ESB</h2>
+          <span class="text-xs text-slate-500">Formulir master data POS & ERP</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div onclick="openModule('menu')" class="searchable-card card-unit bg-white border border-slate-200/90 rounded-2xl p-4 flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-[#0D3B43] text-[#E2C799] font-bold text-sm flex items-center justify-center shrink-0">MI</div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Menu Insert (Satuan)</h3>
+                <p class="text-[11px] text-slate-500">ESB FNB Menu Template</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">Menu baru, harga, pajak & station</p>
+              </div>
+            </div>
+            <span class="text-slate-400 text-sm">›</span>
+          </div>
+
+          <div onclick="openModule('package')" class="searchable-card card-unit bg-white border border-slate-200/90 rounded-2xl p-4 flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-[#0D3B43] text-[#E2C799] font-bold text-sm flex items-center justify-center shrink-0">MP</div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Menu Package Insert</h3>
+                <p class="text-[11px] text-slate-500">ESB FNB Package Template</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">Bundling paket, harga paket & isi</p>
+              </div>
+            </div>
+            <span class="text-slate-400 text-sm">›</span>
+          </div>
+
+          <div onclick="openModule('promo')" class="searchable-card card-unit bg-white border border-slate-200/90 rounded-2xl p-4 flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-[#0D3B43] text-[#E2C799] font-bold text-sm flex items-center justify-center shrink-0">PR</div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">Create Promotion</h3>
+                <p class="text-[11px] text-slate-500">ESB POS Promotion Setup</p>
+                <p class="text-[10px] text-slate-400 mt-0.5">Diskon bill/item, voucher & periode</p>
+              </div>
+            </div>
+            <span class="text-slate-400 text-sm">›</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTLET -->
+      <div id="group-outlet" class="space-y-4">
+        <div class="flex items-center gap-2.5">
+          <h2 class="text-base font-bold text-slate-900">Outlet</h2>
+          <span class="text-xs text-slate-500">Klik outlet untuk langsung membuat promo khusus outlet tersebut</span>
+        </div>
+        <div id="outletCardsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- VIEW 2: WORKSPACE FORMULIR                                     -->
+    <!-- ============================================================== -->
+    <div id="workspaceView" class="hidden space-y-5">
+      
+      <!-- Breadcrumb & Sub-Tabs -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-3 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <button onclick="showPortalHome()" class="inline-flex items-center gap-2 text-xs font-bold text-[#0D3B43] hover:underline">
+          <span>← Kembali ke Beranda Portal</span>
+        </button>
+
+        <div class="flex items-center gap-2 overflow-x-auto text-xs">
+          <button onclick="switchFormTab('menu')" id="subtab-menu" class="px-3 py-1.5 rounded-lg font-semibold transition">Menu Insert</button>
+          <button onclick="switchFormTab('package')" id="subtab-package" class="px-3 py-1.5 rounded-lg font-semibold transition">Menu Package</button>
+          <button onclick="switchFormTab('promo')" id="subtab-promo" class="px-3 py-1.5 rounded-lg font-semibold transition">Create Promotion</button>
+          <button onclick="switchFormTab('database')" id="subtab-database" class="px-3 py-1.5 rounded-lg font-semibold transition">Database & Status</button>
+        </div>
+      </div>
+
+      <!-- ===================================== -->
+      <!-- FORM 1: MENU INSERT                   -->
+      <!-- ===================================== -->
+      <section id="section-menu" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex items-center gap-3.5 border-b border-slate-100 pb-5 mb-6">
+          <div class="w-11 h-11 rounded-xl bg-[#0D3B43] text-[#E2C799] font-bold text-sm flex items-center justify-center shrink-0">MI</div>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Menu Insert — ESB FNB Template</h2>
+            <p class="text-xs text-slate-500">Lengkapi informasi acara/kegiatan terlebih dahulu sebelum mengisi rincian menu.</p>
+          </div>
+        </div>
+
+        <form id="formMenu" oninput="updateMenuPreview()" onsubmit="submitMenuForm(event)" class="space-y-6">
+          <div class="bg-[#F5EFE6]/70 border border-[#E2C799] rounded-xl p-4">
+            <label class="block text-xs font-bold text-[#0D3B43] mb-1.5 required">Deskripsi Kegiatan / Informasi Acara</label>
+            <textarea name="activityDesc" required rows="2" placeholder="Contoh: Launching Menu Baru Seasonal Ramadhan 2026 untuk seluruh outlet Bandung & Garut..." 
+              class="w-full text-sm border border-[#D4C3A3] rounded-xl px-3.5 py-2 bg-white focus:outline-none focus:border-[#0D3B43]"></textarea>
+            <p class="text-[11px] text-slate-500 mt-1">Catatan ini akan disertakan dalam dokumen & otorisasi kepada tim approval.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Menu Code (Opsional)</label>
+              <input type="text" name="menuCode" placeholder="Kosongkan jika kode baru" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">Menu Name</label>
+              <input type="text" name="menuName" required placeholder="Contoh: Tahu Bulat Test" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Menu Short Name (Struk)</label>
+              <input type="text" name="menuShortName" placeholder="Nama pendek di struk POS" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">Category</label>
+              <input type="text" name="category" required placeholder="Makanan / Minuman / Festival" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">Category Detail</label>
+              <input type="text" name="categoryDetail" required placeholder="Appetizer / Main Course / Dessert" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">Price (Rp)</label>
+              <input type="number" name="price" value="0" min="0" required class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+          </div>
+
+          <div class="bg-[#F9F8F6] p-4 rounded-xl border border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tax</label>
+              <select name="tax" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+                <option value="YES, TAX">YES, TAX</option>
+                <option value="YES, VAT">YES, VAT</option>
+                <option value="NO">NO</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Other Tax (Service)</label>
+              <select name="otherTax" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+                <option value="YES">YES</option>
+                <option value="NO">NO</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Luxury Item</label>
+              <select name="luxuryItem" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+                <option value="NO">NO</option>
+                <option value="YES">YES</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Print To Customer</label>
+              <select name="printToCustomer" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+                <option value="YES">YES</option>
+                <option value="NO">NO</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">Sales Account Number</label>
+              <input type="text" name="salesAcc" required value="4 1 01 01" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">COGS Account Number</label>
+              <input type="text" name="cogsAcc" required value="5 1 01 01" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">Discount Account Number</label>
+              <input type="text" name="discAcc" required value="4 2 01 01" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Bill of Material (Resep)</label>
+              <input type="text" name="bom" placeholder="Nama BOM / Resep" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Menu Template Name</label>
+              <input type="text" name="menuTemplate" placeholder="MAKANAN|MINUMAN" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Zero Value Text</label>
+              <input type="text" name="zeroValueText" value="0" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Checker Station</label>
+              <input type="text" name="checkerStation" placeholder="Checker|Checker-Bar" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Station List</label>
+              <input type="text" name="stationList" placeholder="Kitchen|Bar" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Menu Tag</label>
+              <input type="text" name="menuTag" placeholder="Promo|Best Seller" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Notes</label>
+              <input type="text" name="notes" placeholder="Catatan internal" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Description</label>
+              <input type="text" name="description" placeholder="Deskripsi menu untuk pelanggan" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+          </div>
+
+          <!-- PEMILIH APPROVER DINAMIS (MENU) -->
+          <div class="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#0D3B43] required">Daftar Approver Berjenjang (Urutan Otorisasi)</h3>
+                <p class="text-[11px] text-slate-500">Pilih nama & jabatan approver secara berurutan dari Tahap 1 hingga selesai.</p>
+              </div>
+              <button type="button" onclick="addApproverRow('menu')" class="self-start sm:self-auto text-xs bg-[#0D3B43] hover:bg-[#092B31] text-[#E2C799] font-bold px-3.5 py-2 rounded-xl transition">
+                + Tambah Approver
+              </button>
+            </div>
+            <div id="approver-container-menu" class="space-y-2.5"></div>
+          </div>
+
+          <!-- LIVE PREVIEW BOX MENU -->
+          <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 border border-slate-800">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+              <span class="text-xs font-bold tracking-wider uppercase text-[#E2C799]">Live Preview Data ESB (Menu Satuan)</span>
+              <span class="text-[11px] text-slate-400">Otomatis diperbarui saat Anda mengetik</span>
+            </div>
+            <div id="previewMenuBox" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div><span class="text-slate-400 block">Kegiatan:</span><strong id="prev-m-act">-</strong></div>
+              <div><span class="text-slate-400 block">Nama Menu:</span><strong id="prev-m-name">-</strong></div>
+              <div><span class="text-slate-400 block">Harga Jual:</span><strong id="prev-m-price" class="text-emerald-400">Rp 0</strong></div>
+              <div><span class="text-slate-400 block">Kategori:</span><strong id="prev-m-cat">-</strong></div>
+              <div><span class="text-slate-400 block">Pajak & Service:</span><strong id="prev-m-tax">YES, TAX / YES</strong></div>
+              <div><span class="text-slate-400 block">Station & Checker:</span><strong id="prev-m-station">-</strong></div>
+            </div>
+            <div class="text-xs border-t border-slate-800 pt-2.5 mt-3">
+              <span class="text-slate-400 block mb-0.5">Alur Otorisasi:</span>
+              <strong id="prev-m-approvers" class="text-[#E2C799]">Belum dipilih</strong>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-3 border-t border-slate-100">
+            <button type="button" onclick="showPortalHome()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+            <button type="submit" id="btnSubmitMenu" class="teal-dark teal-dark-hover text-white font-semibold text-xs px-6 py-2.5 rounded-xl shadow-sm transition">
+              Simpan Pengajuan & Mulai Otorisasi
+            </button>
+          </div>
+        </form>
+
+        <div id="receiptMenu" class="hidden mt-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-2"></div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- FORM 2: MENU PACKAGE INSERT           -->
+      <!-- ===================================== -->
+      <section id="section-package" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex items-center gap-3.5 border-b border-slate-100 pb-5 mb-6">
+          <div class="w-11 h-11 rounded-xl bg-[#0D3B43] text-[#E2C799] font-bold text-sm flex items-center justify-center shrink-0">MP</div>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Menu Package Insert — Bundling POS</h2>
+            <p class="text-xs text-slate-500">Isi deskripsi acara, harga jual paket utama, lalu tambahkan pilihan menu di dalamnya.</p>
+          </div>
+        </div>
+
+        <form id="formPackage" oninput="updatePackagePreview()" onsubmit="submitPackageForm(event)" class="space-y-6">
+          <div class="bg-[#F5EFE6]/70 border border-[#E2C799] rounded-xl p-4">
+            <label class="block text-xs font-bold text-[#0D3B43] mb-1.5 required">Deskripsi Kegiatan / Informasi Acara</label>
+            <textarea id="pkgActivityDesc" required rows="2" placeholder="Contoh: Paket Bundling Makan Siang Hemat khusus weekday di outlet Gulapadi..." 
+              class="w-full text-sm border border-[#D4C3A3] rounded-xl px-3.5 py-2 bg-white focus:outline-none focus:border-[#0D3B43]"></textarea>
+            <p class="text-[11px] text-slate-500 mt-1">Catatan ini akan disertakan dalam dokumen & otorisasi kepada tim approval.</p>
+          </div>
+
+          <div class="bg-[#F9F8F6] p-5 rounded-xl border border-slate-200/80">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#0D3B43] mb-3.5">A. Header & Harga Paket Utama</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Main Menu Code</label>
+                <input type="text" id="pkgMainCode" placeholder="Kosongkan jika baru" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">Main Menu Name (Nama Paket)</label>
+                <input type="text" id="pkgMainName" required placeholder="Contoh: Paket Hemat Lunch" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">Main Menu Price / Harga Paket (Rp)</label>
+                <input type="number" id="pkgMainPrice" required value="0" min="0" placeholder="Contoh: 45000" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2 bg-white font-semibold text-[#0D3B43]">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Main Menu Category</label>
+                <input type="text" id="pkgMainCat" placeholder="Contoh: Paket" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Main Menu Category Detail</label>
+                <input type="text" id="pkgMainCatDetail" placeholder="Contoh: Paket Lunch" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Menu Template Name</label>
+                <input type="text" id="pkgTemplate" placeholder="MAKANAN|MINUMAN" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2 bg-white">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-[#0D3B43]">B. Komponen Pilihan Isi Paket</h3>
+              <button type="button" onclick="addPackageRow()" class="text-xs bg-[#F5EFE6] text-[#8C6D3F] border border-[#E2C799] hover:bg-[#EDE3D3] font-bold px-3.5 py-1.5 rounded-xl transition">
+                + Tambah Pilihan Menu
+              </button>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-[#0D3B43] text-white">
+                    <th class="p-3 font-semibold">Group Name *</th>
+                    <th class="p-3 font-semibold w-16">Min *</th>
+                    <th class="p-3 font-semibold w-16">Max *</th>
+                    <th class="p-3 font-semibold">Content Code</th>
+                    <th class="p-3 font-semibold">Menu Content Name *</th>
+                    <th class="p-3 font-semibold w-32">Extra Price (Rp)</th>
+                    <th class="p-3 font-semibold w-24">Default</th>
+                    <th class="p-3 text-center w-12">Hapus</th>
+                  </tr>
+                </thead>
+                <tbody id="packageRowsContainer" class="divide-y divide-slate-200 bg-white"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- PEMILIH APPROVER DINAMIS (PACKAGE) -->
+          <div class="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#0D3B43] required">Daftar Approver Berjenjang (Urutan Otorisasi)</h3>
+                <p class="text-[11px] text-slate-500">Pilih nama & jabatan approver secara berurutan dari Tahap 1 hingga selesai.</p>
+              </div>
+              <button type="button" onclick="addApproverRow('package')" class="self-start sm:self-auto text-xs bg-[#0D3B43] hover:bg-[#092B31] text-[#E2C799] font-bold px-3.5 py-2 rounded-xl transition">
+                + Tambah Approver
+              </button>
+            </div>
+            <div id="approver-container-package" class="space-y-2.5"></div>
+          </div>
+
+          <!-- LIVE PREVIEW BOX PACKAGE -->
+          <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 border border-slate-800">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+              <span class="text-xs font-bold tracking-wider uppercase text-[#E2C799]">Live Preview Paket Bundling ESB</span>
+              <span class="text-[11px] text-slate-400">Otomatis diperbarui saat Anda mengisi</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs mb-3">
+              <div><span class="text-slate-400 block">Kegiatan:</span><strong id="prev-p-act">-</strong></div>
+              <div><span class="text-slate-400 block">Nama Paket Utama:</span><strong id="prev-p-name">-</strong></div>
+              <div><span class="text-slate-400 block">Harga Paket Utama:</span><strong id="prev-p-price" class="text-emerald-400">Rp 0</strong></div>
+            </div>
+            <div class="text-xs border-t border-slate-800 pt-2.5">
+              <span class="text-slate-400 block mb-1">Komponen Isi Paket:</span>
+              <ul id="prev-p-items" class="list-disc pl-5 space-y-0.5 text-slate-200">
+                <li>Belum ada item diisi</li>
+              </ul>
+            </div>
+            <div class="text-xs border-t border-slate-800 pt-2.5 mt-3">
+              <span class="text-slate-400 block mb-0.5">Alur Otorisasi:</span>
+              <strong id="prev-p-approvers" class="text-[#E2C799]">Belum dipilih</strong>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-3 border-t border-slate-100">
+            <button type="button" onclick="showPortalHome()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+            <button type="submit" id="btnSubmitPackage" class="teal-dark teal-dark-hover text-white font-semibold text-xs px-6 py-2.5 rounded-xl shadow-sm transition">
+              Simpan Pengajuan Paket & Mulai Otorisasi
+            </button>
+          </div>
+        </form>
+
+        <div id="receiptPackage" class="hidden mt-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-2"></div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- FORM 3: CREATE PROMOTION              -->
+      <!-- ===================================== -->
+      <section id="section-promo" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex items-center gap-3.5 border-b border-slate-100 pb-5 mb-6">
+          <div class="w-11 h-11 rounded-xl bg-[#0D3B43] text-[#E2C799] font-bold text-sm flex items-center justify-center shrink-0">PR</div>
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Create Promotion — ESB POS</h2>
+            <p class="text-xs text-slate-500">Isi deskripsi acara/campaign promo terlebih dahulu sebelum mengatur parameter diskon.</p>
+          </div>
+        </div>
+
+        <form id="formPromo" oninput="updatePromoPreview()" onsubmit="submitPromoForm(event)" class="space-y-5">
+          <div class="bg-[#F5EFE6]/70 border border-[#E2C799] rounded-xl p-4">
+            <label class="block text-xs font-bold text-[#0D3B43] mb-1.5 required">Deskripsi Kegiatan / Informasi Acara</label>
+            <textarea name="activityDesc" required rows="2" placeholder="Contoh: Promo Payday Akhir Bulan Kerjasama Bank BCA / Event Grand Opening Outlet..." 
+              class="w-full text-sm border border-[#D4C3A3] rounded-xl px-3.5 py-2 bg-white focus:outline-none focus:border-[#0D3B43]"></textarea>
+            <p class="text-[11px] text-slate-500 mt-1">Catatan ini akan disertakan dalam dokumen & otorisasi kepada tim approval.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">Promotion Type</label>
+              <select name="promoType" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+                <option value="BILL DISCOUNT(RP)">BILL DISCOUNT(RP)</option>
+                <option value="BILL DISCOUNT(%)">BILL DISCOUNT(%)</option>
+                <option value="ITEM DISCOUNT(RP)">ITEM DISCOUNT(RP)</option>
+                <option value="ITEM DISCOUNT(%)">ITEM DISCOUNT(%)</option>
+                <option value="FREE ITEM">FREE ITEM</option>
+                <option value="SPECIAL PRICE">SPECIAL PRICE</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">Branch (Outlet)</label>
+              <input type="text" id="promoBranchInput" name="branch" required placeholder="All Branch / Nama Outlet" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Promotion Master Code</label>
+              <input type="text" name="masterCode" placeholder="Kode Master Promo" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Discount Account Number</label>
+              <select name="discAcc" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+                <option value="Refer to Account in Mapping">Refer to Account in Mapping</option>
+                <option value="4 2 01 01">4 2 01 01 - Discount Sales</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Promotion Notes</label>
+              <input type="text" name="promoNotes" placeholder="Catatan promo" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Authorization Needed ?</label>
+              <select name="authNeeded" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Promotion Days</label>
+              <input type="text" name="promoDays" value="All Days" placeholder="Mon,Tue,Wed atau All Days" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">Start Date</label>
+              <input type="date" name="startDate" required class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">End Date</label>
+              <input type="date" name="endDate" required class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Select Promotion Time</label>
+              <input type="text" name="promoTime" value="All Days" placeholder="All Days / 11:00 - 14:00" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">Discount (Rp / %)</label>
+              <input type="number" name="discountRp" value="0" min="0" required class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5 text-right">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Min. Sales Price (Rp)</label>
+              <input type="number" name="minSalesPrice" value="0" min="0" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5 text-right">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Apply To</label>
+              <select name="applyTo" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+                <option value="All Transaction">All Transaction</option>
+                <option value="Member Only">Member Only</option>
+                <option value="Non Member">Non Member</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Used For Loyalty Integration</label>
+              <select name="loyaltyIntegration" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5 required">Promotion Desc</label>
+              <input type="text" name="promoDesc" required placeholder="Nama promo di kasir/struk" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Promotion Code</label>
+              <input type="text" name="promoCode" placeholder="Kode voucher (opsional)" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Payment Method</label>
+              <input type="text" name="paymentMethod" placeholder="All / QRIS / BCA / Cash" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Setting BIN Required</label>
+              <select name="binRequired" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2.5 bg-white">
+                <option value="No">No</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Visit Purpose</label>
+              <input type="text" name="visitPurpose" placeholder="All / Dine In / Take Away / GoFood / GrabFood" class="w-full text-sm border border-slate-300 rounded-xl px-3.5 py-2.5">
+            </div>
+          </div>
+
+          <!-- PEMILIH APPROVER DINAMIS (PROMO) -->
+          <div class="bg-[#F8FAFC] border border-slate-200 rounded-2xl p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-[#0D3B43] required">Daftar Approver Berjenjang (Urutan Otorisasi)</h3>
+                <p class="text-[11px] text-slate-500">Pilih nama & jabatan approver secara berurutan dari Tahap 1 hingga selesai.</p>
+              </div>
+              <button type="button" onclick="addApproverRow('promo')" class="self-start sm:self-auto text-xs bg-[#0D3B43] hover:bg-[#092B31] text-[#E2C799] font-bold px-3.5 py-2 rounded-xl transition">
+                + Tambah Approver
+              </button>
+            </div>
+            <div id="approver-container-promo" class="space-y-2.5"></div>
+          </div>
+
+          <!-- LIVE PREVIEW BOX PROMO -->
+          <div class="bg-slate-900 text-slate-100 rounded-2xl p-5 border border-slate-800">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+              <span class="text-xs font-bold tracking-wider uppercase text-[#E2C799]">Live Preview Pengajuan Promosi ESB</span>
+              <span class="text-[11px] text-slate-400">Otomatis diperbarui saat Anda mengisi</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div><span class="text-slate-400 block">Kegiatan:</span><strong id="prev-pr-act">-</strong></div>
+              <div><span class="text-slate-400 block">Nama Promo & Tipe:</span><strong id="prev-pr-name">-</strong></div>
+              <div><span class="text-slate-400 block">Outlet Berlaku:</span><strong id="prev-pr-branch">-</strong></div>
+              <div><span class="text-slate-400 block">Besaran Diskon:</span><strong id="prev-pr-disc" class="text-emerald-400">0</strong></div>
+              <div><span class="text-slate-400 block">Min. Transaksi:</span><strong id="prev-pr-min">Rp 0</strong></div>
+              <div><span class="text-slate-400 block">Periode Aktif:</span><strong id="prev-pr-date">-</strong></div>
+            </div>
+            <div class="text-xs border-t border-slate-800 pt-2.5 mt-3">
+              <span class="text-slate-400 block mb-0.5">Alur Otorisasi:</span>
+              <strong id="prev-pr-approvers" class="text-[#E2C799]">Belum dipilih</strong>
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-3 pt-3 border-t border-slate-100">
+            <button type="button" onclick="showPortalHome()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+            <button type="submit" id="btnSubmitPromo" class="teal-dark teal-dark-hover text-white font-semibold text-xs px-6 py-2.5 rounded-xl shadow-sm transition">
+              Simpan Pengajuan Promo & Mulai Otorisasi
+            </button>
+          </div>
+        </form>
+
+        <div id="receiptPromo" class="hidden mt-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-5 space-y-2"></div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- VIEW DATABASE PER SHEET + PDF EXPORT  -->
+      <!-- ===================================== -->
+      <section id="section-database" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">Lacak Pengajuan & Download PDF Approved</h2>
+            <p class="text-xs text-slate-500">Pilih sheet pengajuan di kanan atas. Anda dapat memproses persetujuan berjenjang langsung pada kartu pending, lalu klik <b>⬇ Download PDF Memo Resmi</b> saat status <b>APPROVED</b>.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="statusFilter" onchange="applyTableFilter()" class="text-xs border border-slate-300 rounded-xl px-3 py-2.5 bg-white font-semibold">
+              <option value="ALL">Semua Status</option>
+              <option value="APPROVED">APPROVED Saja (Siap PDF)</option>
+              <option value="PENDING APPROVAL">PENDING APPROVAL</option>
+              <option value="REJECTED">REJECTED</option>
+            </select>
+            <select id="sheetSelector" onchange="loadSheetTable()" class="text-xs border border-slate-300 rounded-xl px-3.5 py-2.5 bg-[#F9F8F6] font-semibold">
+              <option value="Menu_Insert">Sheet: Menu_Insert</option>
+              <option value="Menu_Package_Insert">Sheet: Menu_Package_Insert</option>
+              <option value="Promotion_Insert">Sheet: Promotion_Insert</option>
+            </select>
+            <button onclick="exportCurrentSheetCsv()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition">
+              Export CSV
+            </button>
+            <button onclick="loadSheetTable()" class="teal-dark teal-dark-hover text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+              Refresh
+            </button>
+          </div>
+        </div>
+
+        <!-- KARTU PREVIEW & AKSI OTORISASI / DOWNLOAD PDF -->
+        <div id="approvedCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        
+        <!-- TABEL DETAIL LENGKAP -->
+        <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-[450px]">
+          <table id="dataTable" class="w-full text-left border-collapse text-xs whitespace-nowrap">
+            <thead id="dataTableHead" class="bg-[#0D3B43] text-white sticky top-0 z-10"></thead>
+            <tbody id="dataTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-200 bg-white py-4 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 gap-2">
+      <span>© 2026 PT. Kolega Grup Indonesia — IT & Business Development</span>
+      <span>Portal Master Data ESB POS & Multi-Level Approval System</span>
+    </div>
+  </footer>
+
+  <!-- HIDDEN CONTAINER FOR PDF GENERATION -->
+  <div id="pdfPrintWrapper" style="position: fixed; left: -9999px; top: 0; width: 794px; background: #fff;"></div>
+
+  <script>
+    // =========================================================================
+    // DIREKTORI MASTER APPROVER & OUTLET
+    // =========================================================================
+    const approverDirectory = [
+      { id: 'fathin', name: 'Fathin Perdana', role: 'General Manager', email: 'fathin@kgi-id.com' },
+      { id: 'kasyfi', name: 'M Kasyfi Fitra', role: 'Manager Marketing', email: 'kasyfi@kgi-id.com' },
+      { id: 'taofik', name: 'Taofik Robiyanto', role: 'Cost Control', email: 'taofik.kgi@gmail.com' },
+      { id: 'darma', name: 'Darma Tri', role: 'Growth Manager', email: 'darmatri.kgi@gmail.com' },
+      { id: 'bayu', name: 'Bayu Permana', role: 'Area Manager Surabaya', email: 'gulapadisby@gmail.com' },
+      { id: 'aulia', name: 'Aulia Kusumaningtyas', role: 'Finance', email: 'aulia.financekgi@gmail.com' },
+      { id: 'sindyana', name: 'Sindyana Putri W', role: 'Finance', email: 'sindyana.kgi@gmail.com' },
+      { id: 'dimas', name: 'Dimas Aditiya Putra', role: 'Area Manager Priangan Timur', email: 'dimasaditiya.kgi@gmail.com' },
+      { id: 'rendra', name: 'Rendra', role: 'Area Manager Bandung', email: 'bratarendra.kgi@gmail.com' }
+    ];
+
+    const outlets = [
+      { code: 'GS', name: 'Gulapadi Surabaya', pt: 'PT. Gulapadi Jatim Satu' },
+      { code: 'SR', name: 'Serhaya', pt: 'PT. Rhayakan Pasar Indonesia — Serhaya' },
+      { code: 'PD', name: 'Pabrik Donat Bandung', pt: 'PT. Gula Manis Indonesia' },
+      { code: 'DS', name: 'Toko Donat Summarecon', pt: 'PT. Boga Gulapadi Nusantara — Toko Donat' },
+      { code: 'DP', name: 'Toko Donat Singaparna', pt: 'PT. Boga Gulapadi Nusantara — Toko Donat' },
+      { code: 'DB', name: 'Toko Donat Bandung', pt: 'PT. Boga Pasaraya Utama' },
+      { code: 'CC', name: 'CCC', pt: 'PT. Kolega Nusantara Utama — CCC' },
+      { code: 'CL', name: 'Collega', pt: 'PT. Kolega Nusantara Utama — Collega' },
+      { code: 'GB', name: 'Gulapadi Bandung', pt: 'PT. Gulapadi Pasaraya Nusantara — Gulapadi Bandung' },
+      { code: 'GT', name: 'Gulapadi Tasik', pt: 'PT. Gulapadi Dwi Nusantara — Gulapadi Tasik' },
+      { code: 'GG', name: 'Gulapadi Garut', pt: 'PT. Gulapadi Nusantara Utama — Gulapadi Garut' },
+      { code: 'TD', name: 'Toko Donat Surabaya', pt: 'PT. Gula Manis Jatim' },
+      { code: 'PD', name: 'Pabrik Donat Surabaya', pt: 'PT. Gula Manis Surabaya' },
+      { code: 'KJ', name: 'Keamanan Jatim', pt: 'PT. Keamanan Gulapadi Jatim' }
+    ];
+
+    const SHEET_SCHEMAS = {
+      'Menu_Insert': [
+        'Submission ID', 'Status Approval', 'Approved By / Time', 'Approval Chain', 'Timestamp', 'Submitted By', 'Deskripsi Kegiatan / Acara',
+        'No', 'Menu Code', 'Menu Name', 'Menu Short Name', 'Category', 'Category Detail', 
+        'Bill of Material', 'Price', 'Notes', 'Tax', 'Other Tax', 'Luxury Item', 
+        'Zero Value Text', 'Print To Customer', 'Sales Account Number', 'COGS Account Number', 
+        'Discount Account Number', 'Menu Template Name', 'Description', 'Menu Tag', 
+        'Checker Station', 'Station List'
+      ],
+      'Menu_Package_Insert': [
+        'Submission ID', 'Status Approval', 'Approved By / Time', 'Approval Chain', 'Timestamp', 'Submitted By', 'Deskripsi Kegiatan / Acara',
+        'No', 'Main Menu Code', 'Main Menu Category', 'Main Menu Category Detail', 
+        'Main Menu Name', 'Main Menu Price', 'Menu Group Name', 'Min Qty', 'Max Qty', 
+        'Menu Content Code', 'Menu Content Name', 'Category', 'Category Detail', 
+        'Menu Content Price', 'Default Content', 'Menu Template Name'
+      ],
+      'Promotion_Insert': [
+        'Submission ID', 'Status Approval', 'Approved By / Time', 'Approval Chain', 'Timestamp', 'Submitted By', 'Deskripsi Kegiatan / Acara',
+        'Promotion Type', 'Branch', 'Promotion Master Code', 'Discount Account Number', 
+        'Promotion Notes', 'Authorization Needed', 'Promotion Days', 'Start Date', 'End Date', 
+        'Select Promotion Time', 'Discount (Rp)', 'Min. Sales Price', 'Apply To', 
+        'Used For Loyalty Integration', 'Promotion Desc', 'Promotion Code', 
+        'Payment Method', 'Setting BIN Required', 'Visit Purpose'
+      ]
+    };
+
+    const STORAGE_KEY = 'collega_esb_portal_db_v1';
+
+    function getLocalDB() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      // Seed 1 contoh pengajuan yang sudah APPROVED agar user bisa langsung menguji fitur Download PDF
+      const sampleChain = JSON.stringify([
+        { level: 1, id: 'kasyfi', name: 'M Kasyfi Fitra', role: 'Manager Marketing', email: 'kasyfi@kgi-id.com' },
+        { level: 2, id: 'fathin', name: 'Fathin Perdana', role: 'General Manager', email: 'fathin@kgi-id.com' }
+      ]);
+      const initialDB = {
+        'Menu_Insert': [
+          [
+            'MNU-20261126-090000', 'APPROVED',
+            '[✓ Appr 1] M Kasyfi Fitra - Manager Marketing (26/11/2026 09:15)\n[✓ Appr 2] Fathin Perdana - General Manager (26/11/2026 10:05)',
+            sampleChain, '26/11/2026 09:00', 'Rahman Ramadhan (IT/BD)',
+            'Launching Menu Baru Kopi Susu Gula Aren Spesial Q4 2026',
+            '1', 'KP-001', 'Es Kopi Susu Gulapadi', 'Es Kopi GP', 'Minuman', 'Coffee',
+            'BOM-KOPISU-01', '24000', 'Best Seller', 'YES, TAX', 'YES', 'NO',
+            '0', 'YES', '4 1 01 01', '5 1 01 01', '4 2 01 01', 'MINUMAN',
+            'Kopi susu gula aren khas Gulapadi', 'New|Signature', 'Checker-Bar', 'Bar'
+          ]
+        ],
+        'Menu_Package_Insert': [],
+        'Promotion_Insert': []
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(initialDB));
+      return initialDB;
+    }
+
+    function saveLocalDB(db) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function formatRp(num) {
+      return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+    }
+
+    function generateSubId(prefix) {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}`;
+      return `${prefix}-${stamp}`;
+    }
+
+    function formatNowDisplay() {
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    }
+
+    // =========================================================================
+    // MANAJEMEN BARIS APPROVER DINAMIS PER FORM ('menu', 'package', 'promo')
+    // =========================================================================
+    function addApproverRow(formKey) {
+      const container = document.getElementById(`approver-container-${formKey}`);
+      const row = document.createElement('div');
+      row.className = 'approver-row flex items-center gap-2';
+
+      const optionsHtml = approverDirectory.map(a =>
+        `<option value="${a.id}">${a.name} — ${a.role} (${a.email})</option>`
+      ).join('');
+
+      row.innerHTML = `
+        <span class="step-badge bg-[#0D3B43] text-[#E2C799] font-bold text-[11px] px-3 py-2 rounded-xl min-w-[76px] text-center shrink-0">
+          Tahap 1
+        </span>
+        <select onchange="syncApproverPreview('${formKey}')" class="approver-select w-full text-xs sm:text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-[#0D3B43]">
+          <option value="">-- Pilih Approver & Jabatan --</option>
+          ${optionsHtml}
+        </select>
+        <button type="button" onclick="removeApproverRow(this, '${formKey}')" title="Hapus Approver"
+          class="bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs px-3 py-2 rounded-xl transition shrink-0">
+          ✕
+        </button>
+      `;
+
+      container.appendChild(row);
+      refreshApproverBadges(formKey);
+      syncApproverPreview(formKey);
+    }
+
+    function removeApproverRow(btn, formKey) {
+      const container = document.getElementById(`approver-container-${formKey}`);
+      if (container.children.length <= 1) {
+        alert('Minimal harus terdapat 1 orang Approver.');
+        return;
+      }
+      btn.closest('.approver-row').remove();
+      refreshApproverBadges(formKey);
+      syncApproverPreview(formKey);
+    }
+
+    function refreshApproverBadges(formKey) {
+      const rows = document.querySelectorAll(`#approver-container-${formKey} .approver-row`);
+      rows.forEach((row, idx) => {
+        row.querySelector('.step-badge').textContent = `Tahap ${idx + 1}`;
+      });
+    }
+
+    function resetApproverContainer(formKey) {
+      const container = document.getElementById(`approver-container-${formKey}`);
+      container.innerHTML = '';
+      addApproverRow(formKey);
+    }
+
+    function getApproverFlowLabel(formKey) {
+      const selects = document.querySelectorAll(`#approver-container-${formKey} .approver-select`);
+      const labels = [];
+      selects.forEach((sel, idx) => {
+        if (sel.value) {
+          const found = approverDirectory.find(a => a.id === sel.value);
+          if (found) labels.push(`${idx + 1}. ${found.name} (${found.role})`);
+        }
+      });
+      return labels.length > 0 ? labels.join(' → ') : 'Belum dipilih';
+    }
+
+    function syncApproverPreview(formKey) {
+      if (formKey === 'menu') updateMenuPreview();
+      if (formKey === 'package') updatePackagePreview();
+      if (formKey === 'promo') updatePromoPreview();
+    }
+
+    function getValidatedApproverChain(formKey) {
+      const selects = document.querySelectorAll(`#approver-container-${formKey} .approver-select`);
+      const ids = [];
+      for (let i = 0; i < selects.length; i++) {
+        const val = selects[i].value.trim();
+        if (!val) {
+          alert(`Harap pilih nama Approver pada Tahap ${i + 1}, atau hapus baris jika tidak diperlukan.`);
+          selects[i].focus();
+          return null;
+        }
+        ids.push(val);
+      }
+      if (new Set(ids).size !== ids.length) {
+        alert('Satu orang Approver tidak boleh dipilih lebih dari satu kali dalam pengajuan yang sama.');
+        return null;
+      }
+      return ids.map((id, idx) => {
+        const found = approverDirectory.find(a => a.id === id);
+        return {
+          level: idx + 1,
+          id: found.id,
+          name: found.name,
+          role: found.role,
+          email: found.email
+        };
+      });
+    }
+
+    // =========================================================================
+    // NAVIGASI PORTAL & OUTLET
+    // =========================================================================
+    function renderOutletCards() {
+      const container = document.getElementById('outletCardsContainer');
+      container.innerHTML = outlets.map(o => `
+        <div onclick="openOutletPromo('${o.name}')" class="searchable-card card-unit bg-white border border-slate-200/90 rounded-2xl p-4 flex items-center justify-between cursor-pointer">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-11 h-11 rounded-xl bg-[#F5EFE6] text-[#8C6D3F] font-bold text-sm flex items-center justify-center shrink-0">
+              ${o.code}
+            </div>
+            <div class="truncate">
+              <h3 class="text-sm font-bold text-slate-900 truncate">${o.name}</h3>
+              <p class="text-[11px] text-slate-500">Outlet</p>
+              <p class="text-[10px] text-slate-400 truncate mt-0.5">${o.pt}</p>
+            </div>
+          </div>
+          <span class="text-slate-400 text-sm ml-2">›</span>
+        </div>
+      `).join('');
+    }
+
+    function showPortalHome() {
+      document.getElementById('heroSection').classList.remove('hidden');
+      document.getElementById('portalHomeView').classList.remove('hidden');
+      document.getElementById('workspaceView').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModule(tabName) {
+      document.getElementById('heroSection').classList.add('hidden');
+      document.getElementById('portalHomeView').classList.add('hidden');
+      document.getElementById('workspaceView').classList.remove('hidden');
+      switchFormTab(tabName);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openOutletPromo(outletName) {
+      openModule('promo');
+      document.getElementById('promoBranchInput').value = outletName;
+      updatePromoPreview();
+    }
+
+    function switchFormTab(tabName) {
+      ['menu', 'package', 'promo', 'database'].forEach(t => {
+        document.getElementById(`section-${t}`).classList.add('hidden');
+        document.getElementById(`subtab-${t}`).className = 'px-3 py-1.5 rounded-lg font-semibold text-slate-600 hover:bg-slate-100 transition';
+      });
+      document.getElementById(`section-${tabName}`).classList.remove('hidden');
+      document.getElementById(`subtab-${tabName}`).className = 'px-3.5 py-1.5 rounded-lg font-semibold bg-[#0D3B43] text-white transition';
+      if (tabName === 'database') loadSheetTable();
+    }
+
+    function filterPortal(type) {
+      ['all', 'template', 'outlet'].forEach(f => {
+        const el = document.getElementById(`filter-${f}`);
+        el.className = (f === type)
+          ? 'pill-active px-3.5 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5'
+          : 'bg-white text-slate-600 hover:bg-slate-50 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-slate-200 transition flex items-center gap-1.5';
+      });
+      document.getElementById('group-template').classList.toggle('hidden', type === 'outlet');
+      document.getElementById('group-outlet').classList.toggle('hidden', type === 'template');
+    }
+
+    function searchCards() {
+      const q = document.getElementById('portalSearchInput').value.toLowerCase();
+      document.querySelectorAll('.searchable-card').forEach(card => {
+        card.classList.toggle('hidden', !card.textContent.toLowerCase().includes(q));
+      });
+    }
+
+    function showAlert(msg, isSuccess = true) {
+      const box = document.getElementById('alertBox');
+      box.textContent = msg;
+      box.className = `mb-6 p-4 rounded-xl text-xs sm:text-sm font-semibold border ${
+        isSuccess ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-red-50 text-red-800 border-red-200'
+      }`;
+      box.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setTimeout(() => box.classList.add('hidden'), 7000);
+    }
+
+    function getSubmitter() {
+      const val = document.getElementById('globalSubmitter').value.trim();
+      if (!val) {
+        alert('Harap isi Nama Pengaju (PIC) di bar bagian atas terlebih dahulu.');
+        document.getElementById('globalSubmitter').focus();
+        return null;
+      }
+      return val;
+    }
+
+    // =========================================================================
+    // LIVE PREVIEWS
+    // =========================================================================
+    function updateMenuPreview() {
+      const fd = new FormData(document.getElementById('formMenu'));
+      const d = Object.fromEntries(fd.entries());
+      document.getElementById('prev-m-act').textContent = d.activityDesc || '-';
+      document.getElementById('prev-m-name').textContent = d.menuName || '-';
+      document.getElementById('prev-m-price').textContent = formatRp(d.price);
+      document.getElementById('prev-m-cat').textContent = (d.category || '-') + ' / ' + (d.categoryDetail || '-');
+      document.getElementById('prev-m-tax').textContent = `${d.tax} / Service: ${d.otherTax}`;
+      document.getElementById('prev-m-station').textContent = `${d.stationList || '-'} (${d.checkerStation || '-'})`;
+      document.getElementById('prev-m-approvers').textContent = getApproverFlowLabel('menu');
+    }
+
+    function updatePackagePreview() {
+      document.getElementById('prev-p-act').textContent = document.getElementById('pkgActivityDesc').value || '-';
+      document.getElementById('prev-p-name').textContent = document.getElementById('pkgMainName').value || '-';
+      document.getElementById('prev-p-price').textContent = formatRp(document.getElementById('pkgMainPrice').value);
+
+      const rows = document.querySelectorAll('#packageRowsContainer tr');
+      const listEl = document.getElementById('prev-p-items');
+      if (rows.length === 0) {
+        listEl.innerHTML = '<li>Belum ada item diisi</li>';
+      } else {
+        listEl.innerHTML = Array.from(rows).map(tr => {
+          const grp = tr.querySelector('.pkg-group').value || 'Group';
+          const nm = tr.querySelector('.pkg-name').value || '(Nama menu kosong)';
+          const pr = formatRp(tr.querySelector('.pkg-price').value);
+          const def = tr.querySelector('.pkg-default').value;
+          return `<li><b>[${grp}]</b> ${nm} — Extra: ${pr} (Default: ${def})</li>`;
+        }).join('');
+      }
+      document.getElementById('prev-p-approvers').textContent = getApproverFlowLabel('package');
+    }
+
+    function updatePromoPreview() {
+      const fd = new FormData(document.getElementById('formPromo'));
+      const d = Object.fromEntries(fd.entries());
+      document.getElementById('prev-pr-act').textContent = d.activityDesc || '-';
+      document.getElementById('prev-pr-name').textContent = `${d.promoDesc || '-'} (${d.promoType})`;
+      document.getElementById('prev-pr-branch').textContent = d.branch || '-';
+      document.getElementById('prev-pr-disc').textContent = Number(d.discountRp || 0).toLocaleString('id-ID');
+      document.getElementById('prev-pr-min').textContent = formatRp(d.minSalesPrice);
+      document.getElementById('prev-pr-date').textContent = `${d.startDate || '-'} s/d ${d.endDate || '-'}`;
+      document.getElementById('prev-pr-approvers').textContent = getApproverFlowLabel('promo');
+    }
+
+    // =========================================================================
+    // SUBMIT 1: MENU SATUAN
+    // =========================================================================
+    function submitMenuForm(e) {
+      e.preventDefault();
+      const submitter = getSubmitter();
+      if (!submitter) return;
+
+      const chain = getValidatedApproverChain('menu');
+      if (!chain) return;
+
+      const flowSummary = getApproverFlowLabel('menu');
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const db = getLocalDB();
+      const subId = generateSubId('MNU');
+      const initialStatus = `PENDING APPROVAL (1/${chain.length})`;
+      const nextNo = db['Menu_Insert'].length + 1;
+
+      db['Menu_Insert'].unshift([
+        subId, initialStatus, '-', JSON.stringify(chain), formatNowDisplay(), submitter, data.activityDesc,
+        String(nextNo), data.menuCode, data.menuName, data.menuShortName, data.category, data.categoryDetail,
+        data.bom, data.price, data.notes, data.tax, data.otherTax, data.luxuryItem,
+        data.zeroValueText, data.printToCustomer, data.salesAcc, data.cogsAcc,
+        data.discAcc, data.menuTemplate, data.description, data.menuTag,
+        data.checkerStation, data.stationList
+      ]);
+      saveLocalDB(db);
+
+      showAlert(`Pengajuan Menu (${subId}) berhasil disimpan! Tahap 1 menunggu otorisasi: ${chain[0].name} (${chain[0].role}).`, true);
+      const rc = document.getElementById('receiptMenu');
+      rc.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-emerald-900">✓ RINGKASAN HASIL PENGAJUAN (${subId})</span>
+          <button type="button" onclick="openModule('database'); document.getElementById('sheetSelector').value='Menu_Insert'; loadSheetTable();"
+            class="text-[11px] bg-[#0D3B43] text-[#E2C799] font-bold px-3 py-1 rounded-lg">
+            Buka di Lacak Pengajuan →
+          </button>
+        </div>
+        <p class="text-xs text-slate-700"><b>Kegiatan:</b> ${data.activityDesc}</p>
+        <p class="text-xs text-slate-700"><b>Menu:</b> ${data.menuName} (${data.category} - ${data.categoryDetail}) | <b>Harga:</b> ${formatRp(data.price)}</p>
+        <p class="text-xs text-slate-700"><b>Alur Otorisasi:</b> ${flowSummary}</p>
+      `;
+      rc.classList.remove('hidden');
+      e.target.reset();
+      resetApproverContainer('menu');
+      updateMenuPreview();
+    }
+
+    // =========================================================================
+    // BARIS DINAMIS & SUBMIT 2: PACKAGE
+    // =========================================================================
+    function addPackageRow() {
+      const tbody = document.getElementById('packageRowsContainer');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="p-2.5"><input type="text" required placeholder="Makanan / Minuman" class="pkg-group w-full border border-slate-300 rounded-lg px-2.5 py-1.5"></td>
+        <td class="p-2.5"><input type="number" required value="1" min="0" class="pkg-min w-full border border-slate-300 rounded-lg px-2.5 py-1.5"></td>
+        <td class="p-2.5"><input type="number" required value="1" min="1" class="pkg-max w-full border border-slate-300 rounded-lg px-2.5 py-1.5"></td>
+        <td class="p-2.5"><input type="text" placeholder="Opsional" class="pkg-code w-full border border-slate-300 rounded-lg px-2.5 py-1.5"></td>
+        <td class="p-2.5"><input type="text" required placeholder="Nama Menu Isi" class="pkg-name w-full border border-slate-300 rounded-lg px-2.5 py-1.5"></td>
+        <td class="p-2.5"><input type="number" value="0" min="0" class="pkg-price w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-right"></td>
+        <td class="p-2.5">
+          <select class="pkg-default w-full border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
+            <option value="YES">YES</option>
+            <option value="NO">NO</option>
+          </select>
+        </td>
+        <td class="p-2.5 text-center">
+          <button type="button" onclick="this.closest('tr').remove(); updatePackagePreview();" class="text-red-500 hover:text-red-700 font-bold px-2">✕</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      updatePackagePreview();
+    }
+
+    function submitPackageForm(e) {
+      e.preventDefault();
+      const submitter = getSubmitter();
+      if (!submitter) return;
+
+      const rows = document.querySelectorAll('#packageRowsContainer tr');
+      if (rows.length === 0) return alert('Minimal tambahkan 1 item isi paket.');
+
+      const chain = getValidatedApproverChain('package');
+      if (!chain) return;
+
+      const flowSummary = getApproverFlowLabel('package');
+      const headerData = {
+        activityDesc: document.getElementById('pkgActivityDesc').value,
+        mainMenuCode: document.getElementById('pkgMainCode').value,
+        mainMenuName: document.getElementById('pkgMainName').value,
+        mainMenuPrice: document.getElementById('pkgMainPrice').value,
+        mainCategory: document.getElementById('pkgMainCat').value,
+        mainCategoryDetail: document.getElementById('pkgMainCatDetail').value,
+        menuTemplate: document.getElementById('pkgTemplate').value
+      };
+
+      const items = Array.from(rows).map(tr => ({
+        menuGroupName: tr.querySelector('.pkg-group').value,
+        minQty: tr.querySelector('.pkg-min').value,
+        maxQty: tr.querySelector('.pkg-max').value,
+        contentCode: tr.querySelector('.pkg-code').value,
+        contentName: tr.querySelector('.pkg-name').value,
+        contentPrice: tr.querySelector('.pkg-price').value,
+        defaultContent: tr.querySelector('.pkg-default').value
+      }));
+
+      const db = getLocalDB();
+      const subId = generateSubId('PKG');
+      const initialStatus = `PENDING APPROVAL (1/${chain.length})`;
+      const chainJson = JSON.stringify(chain);
+      const nowStr = formatNowDisplay();
+      let nextNo = db['Menu_Package_Insert'].length + 1;
+
+      const newRows = items.map(item => {
+        const r = [
+          subId, initialStatus, '-', chainJson, nowStr, submitter, headerData.activityDesc,
+          String(nextNo++), headerData.mainMenuCode, headerData.mainCategory, headerData.mainCategoryDetail,
+          headerData.mainMenuName, headerData.mainMenuPrice, item.menuGroupName, item.minQty, item.maxQty,
+          item.contentCode, item.contentName, '', '',
+          item.contentPrice, item.defaultContent, headerData.menuTemplate
+        ];
+        return r;
+      });
+
+      db['Menu_Package_Insert'] = [...newRows, ...db['Menu_Package_Insert']];
+      saveLocalDB(db);
+
+      showAlert(`Pengajuan Paket (${subId}) berhasil disimpan! Tahap 1 menunggu otorisasi: ${chain[0].name} (${chain[0].role}).`, true);
+      const rc = document.getElementById('receiptPackage');
+      rc.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-emerald-900">✓ RINGKASAN HASIL PENGAJUAN PAKET (${subId})</span>
+          <button type="button" onclick="openModule('database'); document.getElementById('sheetSelector').value='Menu_Package_Insert'; loadSheetTable();"
+            class="text-[11px] bg-[#0D3B43] text-[#E2C799] font-bold px-3 py-1 rounded-lg">
+            Buka di Lacak Pengajuan →
+          </button>
+        </div>
+        <p class="text-xs text-slate-700"><b>Kegiatan:</b> ${headerData.activityDesc}</p>
+        <p class="text-xs text-slate-700"><b>Paket:</b> ${headerData.mainMenuName} | <b>Harga Paket:</b> ${formatRp(headerData.mainMenuPrice)} (${items.length} item komponen)</p>
+        <p class="text-xs text-slate-700"><b>Alur Otorisasi:</b> ${flowSummary}</p>
+      `;
+      rc.classList.remove('hidden');
+      e.target.reset();
+      document.getElementById('packageRowsContainer').innerHTML = '';
+      addPackageRow();
+      resetApproverContainer('package');
+      updatePackagePreview();
+    }
+
+    // =========================================================================
+    // SUBMIT 3: PROMOTION
+    // =========================================================================
+    function submitPromoForm(e) {
+      e.preventDefault();
+      const submitter = getSubmitter();
+      if (!submitter) return;
+
+      const chain = getValidatedApproverChain('promo');
+      if (!chain) return;
+
+      const flowSummary = getApproverFlowLabel('promo');
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const db = getLocalDB();
+      const subId = generateSubId('PRM');
+      const initialStatus = `PENDING APPROVAL (1/${chain.length})`;
+
+      db['Promotion_Insert'].unshift([
+        subId, initialStatus, '-', JSON.stringify(chain), formatNowDisplay(), submitter, data.activityDesc,
+        data.promoType, data.branch, data.masterCode, data.discAcc,
+        data.promoNotes, data.authNeeded, data.promoDays, data.startDate, data.endDate,
+        data.promoTime, data.discountRp, data.minSalesPrice, data.applyTo,
+        data.loyaltyIntegration, data.promoDesc, data.promoCode,
+        data.paymentMethod, data.binRequired, data.visitPurpose
+      ]);
+      saveLocalDB(db);
+
+      showAlert(`Pengajuan Promo (${subId}) berhasil disimpan! Tahap 1 menunggu otorisasi: ${chain[0].name} (${chain[0].role}).`, true);
+      const rc = document.getElementById('receiptPromo');
+      rc.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-emerald-900">✓ RINGKASAN HASIL PENGAJUAN PROMO (${subId})</span>
+          <button type="button" onclick="openModule('database'); document.getElementById('sheetSelector').value='Promotion_Insert'; loadSheetTable();"
+            class="text-[11px] bg-[#0D3B43] text-[#E2C799] font-bold px-3 py-1 rounded-lg">
+            Buka di Lacak Pengajuan →
+          </button>
+        </div>
+        <p class="text-xs text-slate-700"><b>Kegiatan:</b> ${data.activityDesc}</p>
+        <p class="text-xs text-slate-700"><b>Promo:</b> ${data.promoDesc} (${data.promoType}) — <b>Outlet:</b> ${data.branch} | <b>Periode:</b> ${data.startDate} s/d ${data.endDate}</p>
+        <p class="text-xs text-slate-700"><b>Alur Otorisasi:</b> ${flowSummary}</p>
+      `;
+      rc.classList.remove('hidden');
+      e.target.reset();
+      resetApproverContainer('promo');
+      updatePromoPreview();
+    }
+
+    // =========================================================================
+    // PROSES OTORISASI BERJENJANG (SIMULASI KLIK APPROVE / REJECT)
+    // =========================================================================
+    function processStepDecision(sheetName, subId, decision) {
+      const db = getLocalDB();
+      const rows = db[sheetName] || [];
+      const matched = rows.filter(r => r[0] === subId);
+      if (matched.length === 0) return;
+
+      const first = matched[0];
+      const currentStatus = String(first[1] || '');
+      const existingLog = String(first[2] || '-');
+      let chain = [];
+      try { chain = JSON.parse(first[3] || '[]'); } catch (e) {}
+
+      const matchLevel = currentStatus.match(/PENDING APPROVAL \((\d+)\//);
+      if (!matchLevel) return;
+
+      const level = parseInt(matchLevel[1], 10);
+      const approver = chain[level - 1] || { name: 'Approver ' + level, role: '' };
+      const statusMark = decision === 'APPROVED' ? '✓' : '✕';
+      const newEntry = `[${statusMark} Appr ${level}] ${approver.name}${approver.role ? ' - ' + approver.role : ''} (${formatNowDisplay()})`;
+      const updatedLog = (existingLog === '' || existingLog === '-') ? newEntry : `${existingLog}\n${newEntry}`;
+
+      let nextStatus = '';
+      let alertMsg = '';
+      if (decision === 'REJECTED') {
+        nextStatus = 'REJECTED';
+        alertMsg = `Pengajuan ${subId} DITOLAK oleh ${approver.name} (${approver.role}).`;
+      } else if (level < chain.length) {
+        const nextLevel = level + 1;
+        const nextAppr = chain[nextLevel - 1];
+        nextStatus = `PENDING APPROVAL (${nextLevel}/${chain.length})`;
+        alertMsg = `Tahap ${level} disetujui oleh ${approver.name}. Diteruskan ke Tahap ${nextLevel}: ${nextAppr.name} (${nextAppr.role}).`;
+      } else {
+        nextStatus = 'APPROVED';
+        alertMsg = `Seluruh tahapan selesai! Pengajuan ${subId} berstatus APPROVED dan PDF Memo siap diunduh.`;
+      }
+
+      rows.forEach(r => {
+        if (r[0] === subId) {
+          r[1] = nextStatus;
+          r[2] = updatedLog;
+        }
+      });
+
+      saveLocalDB(db);
+      showAlert(alertMsg, decision === 'APPROVED');
+      loadSheetTable();
+    }
+
+    // =========================================================================
+    // LOAD DATABASE TABLE, KARTU PREVIEW & EXPORT CSV
+    // =========================================================================
+    let cachedSheetData = { headers: [], rows: [] };
+
+    function loadSheetTable() {
+      const sheetName = document.getElementById('sheetSelector').value;
+      const db = getLocalDB();
+      cachedSheetData = {
+        headers: SHEET_SCHEMAS[sheetName] || [],
+        rows: db[sheetName] || []
+      };
+      applyTableFilter();
+    }
+
+    function applyTableFilter() {
+      const sheetName = document.getElementById('sheetSelector').value;
+      const statusFilter = document.getElementById('statusFilter').value;
+      const cardsBox = document.getElementById('approvedCardsContainer');
+      const thead = document.getElementById('dataTableHead');
+      const tbody = document.getElementById('dataTableBody');
+
+      if (!cachedSheetData.headers.length || !cachedSheetData.rows.length) {
+        cardsBox.innerHTML = '';
+        thead.innerHTML = '';
+        tbody.innerHTML = '<tr><td class="p-8 text-center text-slate-400">Belum ada pengajuan pada sheet ini.</td></tr>';
+        return;
+      }
+
+      const filteredRows = cachedSheetData.rows.filter(r => {
+        if (statusFilter === 'ALL') return true;
+        return String(r[1] || '').startsWith(statusFilter);
+      });
+
+      const uniqueMap = new Map();
+      filteredRows.forEach(r => {
+        if (!uniqueMap.has(r[0])) uniqueMap.set(r[0], r);
+      });
+
+      cardsBox.innerHTML = Array.from(uniqueMap.values()).map(r => {
+        const subId = r[0];
+        const status = String(r[1] || '');
+        const approver = String(r[2] || '-');
+        const approverHtml = approver.replace(/\n/g, '<br>');
+        
+        let chainArr = [];
+        let chainText = '';
+        try {
+          chainArr = JSON.parse(r[3] || '[]');
+          if (Array.isArray(chainArr) && chainArr.length > 0) {
+            chainText = chainArr.map(a => `${a.level}. ${a.name} (${a.role})`).join(' → ');
+          }
+        } catch (e) {}
+
+        const tgl = r[4];
+        const pic = r[5];
+        const kegiatan = r[6] || '-';
+        const itemTitle = sheetName === 'Menu_Package_Insert' ? r[11] : (sheetName === 'Menu_Insert' ? r[9] : r[21]);
+        const isApproved = status === 'APPROVED';
+        const isRejected = status === 'REJECTED';
+
+        const badgeClass = isApproved
+          ? 'bg-emerald-100 text-emerald-800'
+          : (isRejected ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800');
+
+        const chainBlockHtml = chainText
+          ? `<div class="mt-2 p-2.5 rounded-xl bg-slate-100/80 border border-slate-200/70 text-[11px] text-slate-600">
+               <span class="font-bold text-slate-700 block mb-0.5">Target Alur Approval:</span>
+               ${chainText}
+             </div>`
+          : '';
+
+        const logBlockHtml = (approver && approver !== '-')
+          ? `<div class="mt-2 p-2.5 rounded-xl bg-white border border-slate-200/80 text-[11px] leading-relaxed ${isRejected ? 'text-red-700' : 'text-emerald-800'}">
+               <span class="font-bold text-slate-600 block mb-0.5">Riwayat Otorisasi:</span>
+               ${approverHtml}
+             </div>`
+          : '';
+
+        let actionBtn = '';
+        if (isApproved) {
+          actionBtn = `
+            <button onclick="downloadPdf('${sheetName}', '${subId}', this)" class="w-full mt-3 inline-flex items-center justify-center gap-2 bg-[#0D3B43] hover:bg-[#092B31] text-[#E2C799] font-bold px-4 py-2.5 rounded-xl text-xs shadow-sm transition">
+              <span>⬇ Download PDF Memo Resmi</span>
+            </button>`;
+        } else if (isRejected) {
+          actionBtn = `<div class="mt-3 text-center py-2 px-3 rounded-xl bg-red-50 text-[11px] font-medium text-red-600">Pengajuan ditolak — PDF tidak tersedia</div>`;
+        } else {
+          const m = status.match(/PENDING APPROVAL \((\d+)\//);
+          const lvl = m ? parseInt(m[1], 10) : 1;
+          const currentAppr = chainArr[lvl - 1] || { name: 'Approver ' + lvl, role: '' };
+          actionBtn = `
+            <div class="mt-3 p-2.5 rounded-xl bg-amber-50/80 border border-amber-200 space-y-2">
+              <p class="text-[11px] text-amber-900">Menunggu Tahap ${lvl}: <b>${currentAppr.name}</b> (${currentAppr.role})</p>
+              <div class="flex gap-2">
+                <button onclick="processStepDecision('${sheetName}', '${subId}', 'APPROVED')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-1.5 px-3 rounded-lg text-[11px] transition">
+                  ✓ Approve Tahap ${lvl}
+                </button>
+                <button onclick="processStepDecision('${sheetName}', '${subId}', 'REJECTED')" class="bg-red-600 hover:bg-red-700 text-white font-bold py-1.5 px-3 rounded-lg text-[11px] transition">
+                  ✕ Reject
+                </button>
+              </div>
+            </div>`;
+        }
+
+        return `
+          <div class="border border-slate-200 rounded-2xl p-4 bg-[#F9F8F6] flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-[#0D3B43]">${subId}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${badgeClass}">${status}</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900">${itemTitle || 'Pengajuan ESB'}</p>
+              <p class="text-xs text-slate-600 line-clamp-2"><b>Kegiatan:</b> ${kegiatan}</p>
+              <p class="text-[11px] text-slate-500">PIC: <b>${pic}</b> • ${tgl}</p>
+              ${chainBlockHtml}
+              ${logBlockHtml}
+            </div>
+            ${actionBtn}
+          </div>
+        `;
+      }).join('');
+
+      thead.innerHTML = '<tr><th class="p-3 font-semibold bg-[#092B31]">Aksi</th>' + 
+        cachedSheetData.headers.map(h => `<th class="p-3 font-semibold">${h}</th>`).join('') + '</tr>';
+
+      if (filteredRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${cachedSheetData.headers.length + 1}" class="p-8 text-center text-slate-400">Tidak ada data dengan status ${statusFilter}.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filteredRows.map(r => {
+        const subId = r[0];
+        const status = String(r[1] || '');
+        const isApproved = status === 'APPROVED';
+
+        const pdfBtnHtml = isApproved
+          ? `<button onclick="downloadPdf('${sheetName}', '${subId}', this)" class="bg-[#0D3B43] hover:bg-[#092B31] text-[#E2C799] font-bold px-2.5 py-1 rounded-lg text-[11px]">
+              ⬇ PDF
+             </button>`
+          : `<span class="text-[11px] text-slate-400">-</span>`;
+
+        const cellsHtml = r.map((cell, idx) => {
+          const val = String(cell || '');
+          if (idx === 1) {
+            const badgeColor = val === 'APPROVED' ? 'bg-emerald-100 text-emerald-800' : (val === 'REJECTED' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800');
+            return `<td class="p-3 align-top"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${badgeColor}">${val}</span></td>`;
+          }
+          if (idx === 2) {
+            return `<td class="p-3 text-slate-700 align-top leading-relaxed">${val.replace(/\n/g, '<br>')}</td>`;
+          }
+          if (idx === 3) {
+            try {
+              const arr = JSON.parse(val || '[]');
+              const readable = Array.isArray(arr) ? arr.map(a => `${a.level}. ${a.name} (${a.role})`).join(' → ') : val;
+              return `<td class="p-3 text-slate-700 align-top">${readable}</td>`;
+            } catch (e) {
+              return `<td class="p-3 text-slate-700 align-top">${val}</td>`;
+            }
+          }
+          return `<td class="p-3 text-slate-700 align-top">${val}</td>`;
+        }).join('');
+
+        return `<tr class="hover:bg-[#F9F8F6]"><td class="p-3 border-r border-slate-100 align-top">${pdfBtnHtml}</td>${cellsHtml}</tr>`;
+      }).join('');
+    }
+
+    function exportCurrentSheetCsv() {
+      const sheetName = document.getElementById('sheetSelector').value;
+      if (!cachedSheetData.headers.length || !cachedSheetData.rows.length) {
+        return alert('Tidak ada data untuk di-export.');
+      }
+      const escapeCsv = val => `"${String(val || '').replace(/"/g, '""')}"`;
+      const csvLines = [
+        cachedSheetData.headers.map(escapeCsv).join(','),
+        ...cachedSheetData.rows.map(row => row.map(escapeCsv).join(','))
+      ];
+      const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `${sheetName}_ESB_Export.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // =========================================================================
+    // GENERATE & DOWNLOAD PDF MEMO RESMI (CLIENT-SIDE HTML2PDF)
+    // =========================================================================
+    function downloadPdf(sheetName, subId, btnEl) {
+      const db = getLocalDB();
+      const headers = SHEET_SCHEMAS[sheetName] || [];
+      const matchedRows = (db[sheetName] || []).filter(r => r[0] === subId);
+      if (matchedRows.length === 0) return alert('Data pengajuan tidak ditemukan.');
+
+      const firstRow = matchedRows[0];
+      if (firstRow[1] !== 'APPROVED') {
+        return alert('Dokumen PDF hanya dapat diunduh untuk pengajuan berstatus APPROVED.');
+      }
+
+      const originalText = btnEl.innerHTML;
+      btnEl.disabled = true;
+      btnEl.innerHTML = '<span>Membuat PDF...</span>';
+
+      const approvedInfo = firstRow[2];
+      const approvedInfoHtml = String(approvedInfo || '-').replace(/\n/g, '<br>');
+      let approversChain = [];
+      try { approversChain = JSON.parse(firstRow[3] || '[]'); } catch (e) {}
+
+      const timestamp = firstRow[4];
+      const submittedBy = firstRow[5];
+      const activityDesc = firstRow[6];
+
+      const moduleTitleMap = {
+        'Menu_Insert': 'FORMULIR PENGAJUAN MASTER MENU SATUAN (ESB POS)',
+        'Menu_Package_Insert': 'FORMULIR PENGAJUAN MENU PACKAGE / BUNDLING (ESB POS)',
+        'Promotion_Insert': 'FORMULIR PENGAJUAN PROGRAM PROMOSI (ESB POS)'
+      };
+      const docTitle = moduleTitleMap[sheetName] || 'FORMULIR MASTER DATA ESB POS';
+
+      let detailHtml = '';
+      if (sheetName === 'Menu_Package_Insert') {
+        detailHtml += `
+          <h4 style="margin: 16px 0 6px 0; color: #0D3B43; font-size: 12px; font-weight: bold;">A. INFORMASI PAKET UTAMA</h4>
+          <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom:14px;">
+            <tr>
+              <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc; width:25%;"><b>Main Menu Code</b></td>
+              <td style="border:1px solid #cbd5e1; padding:6px; width:25%;">${firstRow[8] || '-'}</td>
+              <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc; width:25%;"><b>Main Menu Name</b></td>
+              <td style="border:1px solid #cbd5e1; padding:6px; width:25%;"><b>${firstRow[11]}</b></td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc;"><b>Kategori / Detail</b></td>
+              <td style="border:1px solid #cbd5e1; padding:6px;">${firstRow[9] || '-'} / ${firstRow[10] || '-'}</td>
+              <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc;"><b>Harga Paket Utama</b></td>
+              <td style="border:1px solid #cbd5e1; padding:6px;"><b>${formatRp(firstRow[12])}</b></td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc;"><b>Menu Template Name</b></td>
+              <td colspan="3" style="border:1px solid #cbd5e1; padding:6px;">${firstRow[22] || '-'}</td>
+            </tr>
+          </table>
+
+          <h4 style="margin: 12px 0 6px 0; color: #0D3B43; font-size: 12px; font-weight: bold;">B. DAFTAR KOMPONEN ISI PAKET (${matchedRows.length} ITEM)</h4>
+          <table style="width:100%; border-collapse:collapse; font-size:10px;">
+            <thead>
+              <tr style="background:#0D3B43; color:#ffffff;">
+                <th style="border:1px solid #0D3B43; padding:6px; text-align:left;">No</th>
+                <th style="border:1px solid #0D3B43; padding:6px; text-align:left;">Group Name</th>
+                <th style="border:1px solid #0D3B43; padding:6px; text-align:center;">Min - Max</th>
+                <th style="border:1px solid #0D3B43; padding:6px; text-align:left;">Content Code</th>
+                <th style="border:1px solid #0D3B43; padding:6px; text-align:left;">Menu Content Name</th>
+                <th style="border:1px solid #0D3B43; padding:6px; text-align:right;">Extra Price</th>
+                <th style="border:1px solid #0D3B43; padding:6px; text-align:center;">Default</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${matchedRows.map((r, idx) => `
+                <tr>
+                  <td style="border:1px solid #cbd5e1; padding:5px;">${idx + 1}</td>
+                  <td style="border:1px solid #cbd5e1; padding:5px;">${r[13]}</td>
+                  <td style="border:1px solid #cbd5e1; padding:5px; text-align:center;">${r[14]} - ${r[15]}</td>
+                  <td style="border:1px solid #cbd5e1; padding:5px;">${r[16] || '-'}</td>
+                  <td style="border:1px solid #cbd5e1; padding:5px;"><b>${r[17]}</b></td>
+                  <td style="border:1px solid #cbd5e1; padding:5px; text-align:right;">${formatRp(r[20])}</td>
+                  <td style="border:1px solid #cbd5e1; padding:5px; text-align:center;">${r[21]}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        `;
+      } else {
+        let rowsHtml = '';
+        for (let i = 7; i < headers.length; i += 2) {
+          const label1 = headers[i];
+          const val1 = firstRow[i] || '-';
+          const label2 = headers[i + 1] || '';
+          const val2 = label2 ? (firstRow[i + 1] || '-') : '';
+          rowsHtml += `
+            <tr>
+              <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc; width:24%;"><b>${label1}</b></td>
+              <td style="border:1px solid #cbd5e1; padding:6px; width:26%;">${val1}</td>
+              <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc; width:24%;"><b>${label2}</b></td>
+              <td style="border:1px solid #cbd5e1; padding:6px; width:26%;">${val2}</td>
+            </tr>
+          `;
+        }
+        detailHtml = `
+          <h4 style="margin: 16px 0 6px 0; color: #0D3B43; font-size: 12px; font-weight: bold;">RINCIAN PARAMETER DATA ESB POS</h4>
+          <table style="width:100%; border-collapse:collapse; font-size:11px;">
+            ${rowsHtml}
+          </table>
+        `;
+      }
+
+      const approvalLines = String(approvedInfo || '').split('\n').filter(Boolean);
+      const approverBoxesHtml = approversChain.map((appr, idx) => {
+        const matchedLine = approvalLines[idx] || `✓ Approved by ${appr.name}`;
+        return `
+          <td style="padding: 6px; vertical-align: top;">
+            <p style="margin:0 0 8px 0; font-size:10px;">Disetujui (${appr.role || 'Approver ' + appr.level}),</p>
+            <div style="border: 1.5px solid #059669; color: #059669; padding: 4px 6px; display: inline-block; font-size: 8.5px; font-weight: bold; margin-bottom: 6px;">
+              DIGITALLY APPROVED<br>${matchedLine}
+            </div>
+            <p style="margin:0; font-weight:bold; font-size:10px; text-decoration:underline;">${appr.name}</p>
+          </td>
+        `;
+      }).join('');
+
+      const wrapper = document.getElementById('pdfPrintWrapper');
+      wrapper.innerHTML = `
+        <div id="pdfDocContent" style="font-family: Helvetica, Arial, sans-serif; color: #1e293b; padding: 28px; background: #ffffff;">
+          <table style="width:100%; border-bottom: 3px solid #0D3B43; padding-bottom: 12px; margin-bottom: 16px;">
+            <tr>
+              <td>
+                <div style="font-size: 18px; font-weight: bold; color: #0D3B43; letter-spacing: 1px;">PT. KOLEGA GRUP INDONESIA</div>
+                <div style="font-size: 10px; color: #64748b; margin-top: 2px;">Divisi Marketing, Business Development & IT POS Integration</div>
+              </td>
+              <td style="text-align: right;">
+                <span style="background-color: #059669; color: #ffffff; padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: bold;">
+                  ✓ APPROVED
+                </span>
+              </td>
+            </tr>
+          </table>
+
+          <h3 style="text-align: center; font-size: 14px; color: #0D3B43; margin: 10px 0 16px 0; text-decoration: underline; font-weight: bold;">
+            ${docTitle}
+          </h3>
+
+          <table style="width:100%; border-collapse:collapse; font-size:11px; margin-bottom: 12px;">
+            <tr>
+              <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc; width:22%;"><b>No. Dokumen / ID</b></td>
+              <td style="border:1px solid #cbd5e1; padding:6px; width:28%;"><b>${subId}</b></td>
+              <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc; width:22%;"><b>Tanggal Input</b></td>
+              <td style="border:1px solid #cbd5e1; padding:6px; width:28%;">${timestamp}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc;"><b>Diajukan Oleh (PIC)</b></td>
+              <td style="border:1px solid #cbd5e1; padding:6px;">${submittedBy}</td>
+              <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc;"><b>Riwayat Otorisasi</b></td>
+              <td style="border:1px solid #cbd5e1; padding:6px; font-size:10px;">${approvedInfoHtml}</td>
+            </tr>
+            <tr>
+              <td style="border:1px solid #cbd5e1; padding:6px; background:#F5EFE6;"><b>Deskripsi Kegiatan</b></td>
+              <td colspan="3" style="border:1px solid #cbd5e1; padding:6px; background:#FFFDF9;"><b>${activityDesc || '-'}</b></td>
+            </tr>
+          </table>
+
+          ${detailHtml}
+
+          <table style="width:100%; margin-top: 24px; font-size: 10px; text-align: center;">
+            <tr>
+              <td style="padding: 6px; vertical-align: top;">
+                <p style="margin:0 0 36px 0;">Diajukan Oleh,</p>
+                <p style="margin:0; font-weight:bold; text-decoration:underline;">${submittedBy}</p>
+                <p style="margin:2px 0 0 0; font-size:9px; color:#64748b;">Marketing / BusDev</p>
+              </td>
+              ${approverBoxesHtml}
+              <td style="padding: 6px; vertical-align: top;">
+                <p style="margin:0 0 36px 0;">Dieksekusi ke ESB POS,</p>
+                <p style="margin:0; font-weight:bold; text-decoration:underline;">IT Support Team</p>
+                <p style="margin:2px 0 0 0; font-size:9px; color:#64748b;">PT. Kolega Grup Indonesia</p>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      const element = document.getElementById('pdfDocContent');
+      const opt = {
+        margin: 0.3,
+        filename: `ESB_Approved_${subId}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opt).from(element).save().then(() => {
+        btnEl.disabled = false;
+        btnEl.innerHTML = originalText;
+        wrapper.innerHTML = '';
+      }).catch(err => {
+        btnEl.disabled = false;
+        btnEl.innerHTML = originalText;
+        showAlert('Gagal membuat PDF: ' + err.message, false);
+      });
+    }
+
+    function initApproverPickers() {
+      ['menu', 'package', 'promo'].forEach(formKey => resetApproverContainer(formKey));
+    }
+
+    window.onload = () => {
+      renderOutletCards();
+      addPackageRow();
+      addPackageRow();
+      initApproverPickers();
+    };
+  </script>
+</body>
+</html>
